@@ -1,0 +1,2051 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lenskart Clone | Premium Eyewear Store</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <style>
+        :root {
+            --lenskart-teal: #329c92;
+            --lenskart-dark: #000042;
+            --lenskart-gray: #fbfbfb;
+            --lenskart-text: #333333;
+            --lenskart-muted: #666666;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.08);
+            --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.12);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--lenskart-text);
+            background-color: var(--lenskart-gray);
+            overflow-x: hidden;
+            font-size: 14px;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* Typography Refinement */
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6 {
+            color: var(--lenskart-dark);
+            letter-spacing: -0.02em;
+        }
+
+        .fw-black {
+            font-weight: 900;
+        }
+
+        .fw-extrabold {
+            font-weight: 800;
+        }
+
+        /* Utility Classes */
+        .bg-lenskart-dark {
+            background-color: var(--lenskart-dark) !important;
+        }
+
+        .bg-lenskart-teal {
+            background-color: var(--lenskart-teal) !important;
+        }
+
+        .bg-lenskart-gray {
+            background-color: var(--lenskart-gray) !important;
+        }
+
+        .text-lenskart-teal {
+            color: var(--lenskart-teal) !important;
+        }
+
+        .text-lenskart-dark {
+            color: var(--lenskart-dark) !important;
+        }
+
+        .cursor-pointer {
+            cursor: pointer;
+        }
+
+        .hover-lift {
+            transition: var(--transition);
+        }
+
+        .hover-lift:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #ccc;
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--lenskart-teal);
+        }
+
+        /* Header & Nav */
+        .search-bar {
+            border: 1px solid #e0e0e0;
+            padding-left: 45px;
+            transition: var(--transition);
+            border-radius: 8px;
+            height: 45px;
+        }
+
+        .search-bar:focus {
+            border-color: var(--lenskart-teal);
+            box-shadow: 0 0 0 4px rgba(50, 156, 146, 0.1);
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #999;
+            z-index: 5;
+        }
+
+        .search-btn-custom {
+            background: linear-gradient(135deg, var(--lenskart-teal) 0%, #2a857d 100%) !important;
+            border: none !important;
+            transition: var(--transition) !important;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .search-btn-custom:hover {
+            background: linear-gradient(135deg, #2a857d 0%, var(--lenskart-teal) 100%) !important;
+            transform: scale(1.05);
+            box-shadow: 0 4px 15px rgba(50, 156, 146, 0.4) !important;
+            color: white !important;
+        }
+
+        .search-btn-custom:active {
+            transform: scale(0.95);
+        }
+
+        /* Mega Menu */
+        .nav-item-dropdown {
+            position: static;
+        }
+
+        .mega-menu {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            width: 100%;
+            background: white;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            padding: 40px 0;
+            display: none;
+            z-index: 1000;
+            border-top: 1px solid #eee;
+            animation: slideDown 0.3s ease-out;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .nav-item-dropdown:hover .mega-menu {
+            display: block;
+        }
+
+        .mega-menu-header {
+            font-size: 14px;
+            font-weight: 800;
+            color: var(--lenskart-dark);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .mega-menu-header img {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid #f0f0f0;
+        }
+
+        .mega-menu-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .mega-menu-list li a {
+            text-decoration: none;
+            color: #555;
+            font-size: 13px;
+            font-weight: 500;
+            transition: var(--transition);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 0;
+        }
+
+        .mega-menu-list li a:hover {
+            color: var(--lenskart-teal);
+            padding-left: 5px;
+        }
+
+        .mega-menu-list li a i {
+            font-size: 10px;
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .mega-menu-list li a:hover i {
+            opacity: 1;
+            transform: translateX(5px);
+        }
+
+        /* Cards & Sections */
+        .cat-card {
+            transition: var(--transition);
+            cursor: pointer;
+            border: 1px solid transparent;
+            height: 100%;
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .cat-card:hover {
+            box-shadow: var(--shadow-md);
+            border-color: var(--lenskart-teal);
+            transform: translateY(-3px);
+        }
+
+        .shape-circle {
+            width: 110px;
+            height: 110px;
+            border: 2px solid #f0f0f0;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 15px;
+            transition: var(--transition);
+            background: white;
+        }
+
+        .scroll-item:hover .shape-circle {
+            border-color: var(--lenskart-teal);
+            transform: scale(1.05);
+        }
+
+        .product-card {
+            border: 1px solid #f0f0f0;
+            transition: var(--transition);
+            height: 100%;
+            background: white;
+            border-radius: 12px;
+            position: relative;
+        }
+
+        .product-card:hover {
+            box-shadow: var(--shadow-lg);
+            border-color: #e0e0e0;
+        }
+
+        .quick-view {
+            position: absolute;
+            bottom: 100px;
+            left: 50%;
+            transform: translateX(-50%) translateY(20px);
+            background: var(--lenskart-dark);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+            opacity: 0;
+            transition: var(--transition);
+            white-space: nowrap;
+            z-index: 10;
+        }
+
+        .product-card:hover .quick-view {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        .wishlist-btn {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            width: 35px;
+            height: 35px;
+            background: #fff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: var(--shadow-sm);
+            color: #999;
+            transition: var(--transition);
+            z-index: 5;
+        }
+
+        .wishlist-btn:hover {
+            color: #ff4d4d;
+            transform: scale(1.1);
+        }
+
+        #backToTop {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: var(--lenskart-teal);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            box-shadow: var(--shadow-lg);
+            transition: var(--transition);
+        }
+
+        #backToTop:hover {
+            transform: translateY(-5px);
+            background: var(--lenskart-dark);
+        }
+
+        .whatsapp-float {
+            position: fixed;
+            bottom: 100px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: #25d366;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            z-index: 1000;
+            box-shadow: var(--shadow-lg);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+        }
+
+        /* Mobile Header */
+        .mobile-header {
+            display: none;
+            background: white;
+            padding: 12px 15px;
+            border-bottom: 1px solid #eee;
+            position: sticky;
+            top: 0;
+            z-index: 1100;
+            box-shadow: var(--shadow-sm);
+        }
+
+        #mobileSearch {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: white;
+            padding: 15px;
+            z-index: 1200;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            transform: translateY(-100%);
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            display: block !important;
+            /* Managed by transform */
+        }
+
+        #mobileSearch.active {
+            transform: translateY(0);
+        }
+
+        .mobile-search-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1150;
+            display: none;
+            backdrop-filter: blur(4px);
+        }
+
+        .mobile-search-overlay.active {
+            display: block;
+        }
+
+        /* Carousel */
+        .carousel-item img {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+        }
+
+        /* Bento Grid */
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            grid-template-rows: repeat(2, 250px);
+            gap: 20px;
+        }
+
+        .bento-item {
+            border-radius: 25px;
+            overflow: hidden;
+            position: relative;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .bento-item:hover {
+            transform: scale(1.01);
+        }
+
+        .bento-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .bento-item-1 {
+            grid-column: span 2;
+            grid-row: span 2;
+        }
+
+        .bento-item-2 {
+            grid-column: span 2;
+        }
+
+        .bento-item-3 {
+            grid-column: span 1;
+        }
+
+        .bento-item-4 {
+            grid-column: span 1;
+        }
+
+        .bento-content {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 25px;
+            background: linear-gradient(transparent, rgba(0, 0, 0, 0.6));
+            color: white;
+        }
+
+        .bento-title {
+            font-weight: 800;
+            font-size: 20px;
+            text-transform: uppercase;
+        }
+
+        .bento-arrow {
+            position: absolute;
+            bottom: 25px;
+            right: 25px;
+            width: 40px;
+            height: 40px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: black;
+        }
+
+        /* Horizontal Scroll */
+        .scroll-wrapper {
+            position: relative;
+        }
+
+        .scroll-container {
+            display: flex;
+            overflow-x: auto;
+            gap: 20px;
+            padding: 15px 0;
+            scroll-behavior: smooth;
+            scrollbar-width: none;
+        }
+
+        .scroll-container::-webkit-scrollbar {
+            display: none;
+        }
+
+        .scroll-item {
+            flex: 0 0 auto;
+            width: 200px;
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            transition: var(--transition);
+            border: 1px solid #eee;
+        }
+
+        .scroll-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 40px;
+            height: 40px;
+            background: white;
+            border: 1px solid #eee;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            cursor: pointer;
+        }
+
+        .scroll-btn.left {
+            left: -20px;
+        }
+
+        .scroll-btn.right {
+            right: -20px;
+        }
+
+        /* Featured Banner */
+        .featured-banner {
+            width: 100%;
+            height: 450px;
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .featured-banner::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, rgba(0, 0, 0, 0.6) 0%, transparent 100%);
+        }
+
+        /* Service Cards */
+        .service-card {
+            background: #f0f3ff;
+            border-radius: 20px;
+            padding: 30px;
+            height: 100%;
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .service-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 6px 15px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: white;
+            background: #008a64;
+        }
+
+        /* Brand Cards */
+        .brand-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid #eee;
+            transition: var(--transition);
+            cursor: pointer;
+            height: 100%;
+        }
+
+        .brand-card:hover {
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transform: translateY(-5px);
+        }
+
+        .brand-img-wrapper {
+            height: 160px;
+            background: #f8f9fa;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .brand-img-wrapper img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+
+        .brand-footer {
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .shop-btn {
+            background: #666;
+            color: white;
+            font-size: 10px;
+            font-weight: 700;
+            padding: 4px 12px;
+            border-radius: 20px;
+            text-decoration: none;
+        }
+
+        @media (max-width: 1200px) {
+            .mega-menu {
+                width: 95vw;
+            }
+        }
+
+        @media (max-width: 992px) {
+
+            .top-nav,
+            .category-nav,
+            .main-header {
+                display: none !important;
+            }
+
+            .mobile-header {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+            }
+
+            .carousel-item img {
+                height: 250px;
+            }
+
+            .scroll-item {
+                width: 160px;
+            }
+
+            .featured-banner {
+                height: 300px;
+            }
+
+            .bento-grid {
+                grid-template-columns: repeat(2, 1fr);
+                grid-template-rows: auto;
+            }
+
+            .bento-item-1 {
+                grid-column: span 2;
+                grid-row: span 1;
+                height: 300px;
+            }
+
+            .bento-item-2 {
+                grid-column: span 2;
+                height: 200px;
+            }
+
+            .bento-item-3,
+            .bento-item-4 {
+                grid-column: span 1;
+                height: 150px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .bento-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .bento-item-1,
+            .bento-item-2,
+            .bento-item-3,
+            .bento-item-4 {
+                grid-column: span 1;
+                height: 200px;
+            }
+
+            .featured-banner h1 {
+                font-size: 2rem;
+            }
+
+            .service-card {
+                padding: 20px;
+            }
+
+            .search-bar {
+                font-size: 12px;
+            }
+        }
+
+        /* background-color: #fff;
+            font-family: 'Inter', sans-serif;
+            color: #000042; */
+
+
+        .section-title {
+            color: #000042;
+            font-weight: 700;
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .lenskart-card {
+            border-radius: 32px !important;
+            border-width: 3px !important;
+            overflow: hidden;
+            transition: transform 0.3s ease;
+            aspect-ratio: 4/3;
+            cursor: pointer;
+            border-style: solid;
+        }
+
+        .lenskart-card:hover {
+            transform: scale(1.02);
+        }
+
+        .lenskart-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Mobile Header -->
+    <div class="mobile-header d-lg-none">
+        <div class="d-flex align-items-center gap-3">
+            <button class="btn p-0 border-0 text-dark" onclick="toggleMobileMenu()">
+                <i class="bi bi-list fs-2"></i>
+            </button>
+            <a href="#">
+                <img src="https://assets.lenskart.com/images/2026/01/14/Vector-3.svg" alt="Lenskart" height="22">
+            </a>
+        </div>
+        <div class="d-flex align-items-center gap-3">
+            <a href="tel:9999899998" class="text-dark text-decoration-none">
+                <i class="bi bi-telephone fs-4"></i>
+            </a>
+            <a href="#" class="text-dark text-decoration-none" onclick="toggleMobileSearch()">
+                <i class="bi bi-search fs-4"></i>
+            </a>
+            <a href="#" class="text-dark text-decoration-none">
+                <i class="bi bi-bag fs-4"></i>
+            </a>
+        </div>
+    </div>
+
+    <!-- Top Navigation -->
+    <nav class="navbar navbar-expand-lg bg-white navbar-light border-bottom py-0 d-none d-lg-block top-nav"
+        style="font-size: 12px;">
+        <div class="container">
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false"
+                aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item"><a class="nav-link" href="#">Corporate |</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">StoreLocator |</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">Singapore |</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">UAE |</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">John Jacobs |</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">Aqualens |</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">Cobrowsing |</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">Engineering Blog |</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">Partner With Us</a></li>
+                </ul>
+                <div class="d-flex ms-auto align-items-center gap-3">
+                    <a href="#" class="text-dark text-decoration-none">
+                        <i class="fa-solid fa-phone-volume"></i>
+                    </a>
+                    <a class="nav-link fw-bold" href="#">99998 99998</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Bottom Navigation -->
+    <nav class="navbar navbar-expand-lg bg-dark navbar-dark sticky-top py-2 main-header">
+        <div class="container-fluid px-lg-5">
+            <a class="navbar-brand" href="#">
+                <img src="https://assets.lenskart.com/images/2026/01/14/Vector-3.svg" alt="Lenskart" height="28">
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item nav-item-dropdown">
+                        <a class="nav-link fw-bold" href="#">EYEGLASSES</a>
+                        <div class="mega-menu">
+                            <div class="container">
+                                <div class="row">
+                                    <div class="col-lg-3">
+                                        <div class="mega-menu-header">
+                                            <img src="https://static5.lenskart.com/media/uploads/eyeglasses-top-grid-080126.png"
+                                                alt="Men">
+                                            Men
+                                        </div>
+                                        <ul class="mega-menu-list">
+                                            <li><a href="#">Rimless <i class="bi bi-arrow-right"></i></a></li>
+                                            <li><a href="#">Half Rim <i class="bi bi-arrow-right"></i></a></li>
+                                            <li><a href="#">Full Rim <i class="bi bi-arrow-right"></i></a></li>
+                                            <li><a href="#">Computer Glasses <i class="bi bi-arrow-right"></i></a></li>
+                                        </ul>
+                                    </div>
+                                    <div class="col-lg-3">
+                                        <div class="mega-menu-header">
+                                            <img src="https://static5.lenskart.com/media/uploads/eyeglasses-top-grid-080126.png"
+                                                alt="Women">
+                                            Women
+                                        </div>
+                                        <ul class="mega-menu-list">
+                                            <li><a href="#">Cat Eye <i class="bi bi-arrow-right"></i></a></li>
+                                            <li><a href="#">Round <i class="bi bi-arrow-right"></i></a></li>
+                                            <li><a href="#">Geometric <i class="bi bi-arrow-right"></i></a></li>
+                                            <li><a href="#">Reading Glasses <i class="bi bi-arrow-right"></i></a></li>
+                                        </ul>
+                                    </div>
+                                    <div class="col-lg-3">
+                                        <div class="mega-menu-header">
+                                            <img src="https://static5.lenskart.com/media/uploads/eyeglasses-top-grid-080126.png"
+                                                alt="Kids">
+                                            Kids
+                                        </div>
+                                        <ul class="mega-menu-list">
+                                            <li><a href="#">Flexible Frames <i class="bi bi-arrow-right"></i></a></li>
+                                            <li><a href="#">Zero Power <i class="bi bi-arrow-right"></i></a></li>
+                                            <li><a href="#">Screen Glasses <i class="bi bi-arrow-right"></i></a></li>
+                                        </ul>
+                                    </div>
+                                    <div class="col-lg-3">
+                                        <div class="mega-menu-header">
+                                            <img src="https://static5.lenskart.com/media/uploads/eyeglasses-top-grid-080126.png"
+                                                alt="Brands">
+                                            Brands
+                                        </div>
+                                        <ul class="mega-menu-list">
+                                            <li><a href="#">Vincent Chase <i class="bi bi-arrow-right"></i></a></li>
+                                            <li><a href="#">Lenskart Air <i class="bi bi-arrow-right"></i></a></li>
+                                            <li><a href="#">John Jacobs <i class="bi bi-arrow-right"></i></a></li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+                    <li class="nav-item nav-item-dropdown">
+                        <a class="nav-link fw-bold" href="#">SUNGLASSES</a>
+                        <div class="mega-menu">
+                            <div class="container">
+                                <div class="row">
+                                    <div class="col-lg-3">
+                                        <div class="mega-menu-header">
+                                            <img src="https://static5.lenskart.com/media/uploads/sun-grid-080126.png"
+                                                alt="Shape">
+                                            By Shape
+                                        </div>
+                                        <ul class="mega-menu-list">
+                                            <li><a href="#">Aviator <i class="bi bi-arrow-right"></i></a></li>
+                                            <li><a href="#">Wayfarer <i class="bi bi-arrow-right"></i></a></li>
+                                            <li><a href="#">Round <i class="bi bi-arrow-right"></i></a></li>
+                                            <li><a href="#">Square <i class="bi bi-arrow-right"></i></a></li>
+                                        </ul>
+                                    </div>
+                                    <div class="col-lg-3">
+                                        <div class="mega-menu-header">
+                                            <img src="https://static5.lenskart.com/media/uploads/sun-grid-080126.png"
+                                                alt="Collection">
+                                            Collections
+                                        </div>
+                                        <ul class="mega-menu-list">
+                                            <li><a href="#">Polarized <i class="bi bi-arrow-right"></i></a></li>
+                                            <li><a href="#">UV Protection <i class="bi bi-arrow-right"></i></a></li>
+                                            <li><a href="#">Mirrored <i class="bi bi-arrow-right"></i></a></li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+                    <li class="nav-item"><a class="nav-link fw-bold" href="#">CONTACTS</a></li>
+                    <li class="nav-item"><a class="nav-link fw-bold" href="#">SPECIAL POWER</a></li>
+                    <li class="nav-item"><a class="nav-link fw-bold" href="#">STORES</a></li>
+                    <li class="nav-item"><a class="nav-link fw-bold" href="#">TRY@HOME</a></li>
+                </ul>
+                <div class="d-flex ms-auto align-items-center gap-3 gap-xl-4">
+                    <form class="d-flex d-none d-md-flex" role="search">
+                        <div class="input-group">
+                            <input class="form-control form-control-sm rounded-start-pill ps-3 border-end-0"
+                                type="search" placeholder="What are you looking for?"
+                                style="width: 220px; height: 40px;" />
+                            <button class="btn search-btn-custom text-white rounded-end-pill px-3" type="submit"
+                                style="height: 40px;">
+                                <i class="bi bi-search fs-6"></i>
+                            </button>
+                        </div>
+                    </form>
+                    <div class="d-flex align-items-center gap-3 gap-md-4 text-white">
+                        <a href="#"
+                            class="text-white text-decoration-none d-flex flex-column align-items-center d-md-none"
+                            onclick="toggleMobileSearch()">
+                            <i class="bi bi-search fs-5"></i>
+                            <span style="font-size: 10px; margin-top: 2px;">Search</span>
+                        </a>
+                        <a href="#" class="text-white text-decoration-none d-flex flex-column align-items-center">
+                            <i class="fa-regular fa-heart fs-5"></i>
+                            <span style="font-size: 10px; margin-top: 2px;">Wishlist</span>
+                        </a>
+                        <a href="#" class="text-white text-decoration-none d-flex flex-column align-items-center">
+                            <i class="fa-solid fa-bag-shopping fs-5"></i>
+                            <span style="font-size: 10px; margin-top: 2px;">Cart</span>
+                        </a>
+                        <a href="#" class="text-white text-decoration-none d-flex flex-column align-items-center">
+                            <i class="fa-solid fa-user fs-5"></i>
+                            <span style="font-size: 10px; margin-top: 2px;">Sign In</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Search Bar (Professional Overlay) -->
+    <div class="mobile-search-overlay" id="searchOverlay" onclick="toggleMobileSearch()"></div>
+    <div id="mobileSearch">
+        <div class="d-flex align-items-center gap-3">
+            <form class="flex-grow-1" role="search">
+                <div class="input-group">
+                    <span class="input-group-text bg-light border-0 rounded-start-pill ps-3">
+                        <i class="bi bi-search text-muted"></i>
+                    </span>
+                    <input class="form-control bg-light border-0 ps-0 rounded-0" type="search"
+                        placeholder="Search for Eyeglasses..." style="height: 48px;" />
+                    <button class="btn search-btn-custom text-white rounded-end-pill px-4" type="submit"
+                        style="height: 48px;">
+                        Search
+                    </button>
+                </div>
+            </form>
+            <button class="btn p-0 border-0 text-dark" onclick="toggleMobileSearch()">
+                <i class="bi bi-x-lg fs-4"></i>
+            </button>
+        </div>
+        <div class="mt-3">
+            <div class="small fw-bold text-muted mb-2 text-uppercase" style="font-size: 10px; letter-spacing: 0.05em;">
+                Popular Searches</div>
+            <div class="d-flex flex-wrap gap-2">
+                <span class="badge bg-light text-dark border rounded-pill px-3 py-2 cursor-pointer">Eyeglasses</span>
+                <span class="badge bg-light text-dark border rounded-pill px-3 py-2 cursor-pointer">Sunglasses</span>
+                <span class="badge bg-light text-dark border rounded-pill px-3 py-2 cursor-pointer">Computer
+                    Glasses</span>
+                <span class="badge bg-light text-dark border rounded-pill px-3 py-2 cursor-pointer">Contact
+                    Lenses</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hero Carousel -->
+    <div id="mainCarousel" class="carousel slide" data-bs-ride="carousel" data-bs-interval="4000">
+        <div class="carousel-indicators">
+            <button type="button" data-bs-target="#mainCarousel" data-bs-slide-to="0" class="active"></button>
+            <button type="button" data-bs-target="#mainCarousel" data-bs-slide-to="1"></button>
+            <button type="button" data-bs-target="#mainCarousel" data-bs-slide-to="2"></button>
+            <button type="button" data-bs-target="#mainCarousel" data-bs-slide-to="3"></button>
+        </div>
+        <div class="carousel-inner">
+            <div class="carousel-item active">
+                <img src="https://static5.lenskart.com/media/uploads/Hustlr_Club_Desktop_Home_Banner-hc-010426.png"
+                    alt="Banner 1">
+            </div>
+            <div class="carousel-item">
+                <img src="https://static5.lenskart.com/media/uploads/desktop-home-b.jpg" alt="Banner 2">
+            </div>
+            <div class="carousel-item">
+                <img src="https://static5.lenskart.com/media/uploads/Payday-Desktop-home1.1april2026.png"
+                    alt="Banner 3">
+            </div>
+            <div class="carousel-item">
+                <img src="https://static5.lenskart.com/media/uploads/1280x426-hgkdsj_(1).jpg" alt="Banner 4">
+            </div>
+        </div>
+        <button class="carousel-control-prev" type="button" data-bs-target="#mainCarousel" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon"></span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#mainCarousel" data-bs-slide="next">
+            <span class="carousel-control-next-icon"></span>
+        </button>
+    </div>
+
+    <!--- Featured Banner--->
+    <section class="py-5">
+        <div class="container-fluid px-0">
+            <div class="featured-banner"
+                style="background-image: url('https://static5.lenskart.com/media/uploads/desktop-home-b.jpg');">
+                <div class="container position-relative z-1">
+                    <div class="featured-content col-lg-6">
+                        <h1 class="fw-black display-4 mb-3">PREMIUM EYEWEAR</h1>
+                        <p class="lead mb-4">Discover the finest collection of international brands and designer frames.
+                        </p>
+                        <button class="btn btn-lenskart-teal text-white px-5 py-3 rounded-pill fw-bold">Explore
+                            Collection</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Top Categories -->
+    <section class="py-4">
+        <div class="container">
+            <h4 class="fw-bold mb-4 text-lenskart-dark" style="font-size: 20px;">Top Categories</h4>
+            <div class="row g-3">
+                <div class="col-6 col-md-4 col-lg-2">
+                    <div class="cat-card bg-white rounded-3 p-3 text-center border">
+                        <img src="https://static5.lenskart.com/media/uploads/eyeglasses-top-grid-080126.png"
+                            alt="Eyeglasses" class="img-fluid mb-2">
+
+                    </div>
+                </div>
+                <div class="col-6 col-md-4 col-lg-2">
+                    <div class="cat-card bg-white rounded-3 p-3 text-center border">
+                        <img src="https://static5.lenskart.com/media/uploads/sun-grid-080126.png" alt="Sunglasses"
+                            class="img-fluid mb-2">
+
+                    </div>
+                </div>
+                <div class="col-6 col-md-4 col-lg-2">
+                    <div class="cat-card bg-white rounded-3 p-3 text-center border">
+                        <img src="https://static5.lenskart.com/media/uploads/special-grid-080126.png"
+                            alt="Special Power" class="img-fluid mb-2">
+
+                    </div>
+                </div>
+                <div class="col-6 col-md-4 col-lg-2">
+                    <div class="cat-card bg-white rounded-3 p-3 text-center border">
+                        <img src="https://static5.lenskart.com/media/uploads/cl-grid-080126.png" alt="Contact Lenses"
+                            class="img-fluid mb-2">
+
+                    </div>
+                </div>
+                <div class="col-6 col-md-4 col-lg-2">
+                    <div class="cat-card bg-white rounded-3 p-3 text-center border">
+                        <img src="https://static5.lenskart.com/media/uploads/kids-grid-080126.png" alt="Kids Glasses"
+                            class="img-fluid mb-2">
+
+                    </div>
+                </div>
+                <div class="col-6 col-md-4 col-lg-2">
+                    <div class="cat-card bg-white rounded-3 p-3 text-center border position-relative">
+                        <img src="https://static5.lenskart.com/media/uploads/sale-grid-080126.png" alt="Sale"
+                            class="img-fluid mb-2">
+
+                        <span class="position-absolute top-0 end-0 badge bg-danger rounded-pill m-2"
+                            style="font-size: 10px;">HOT</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Exclusively at Lenskart -->
+    <section class="py-5 bg-white">
+        <div class="container">
+            <h4 class="fw-extrabold mb-4 text-lenskart-dark" style="font-size: 22px;">Exclusively at Lenskart</h4>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="position-relative rounded-4 overflow-hidden shadow-sm cursor-pointer border hover-lift">
+                        <img src="https://static5.lenskart.com/media/uploads/Hustlr_Club_Desktop_Home_Banner-hc-010426.png"
+                            alt="Exclusive 1" class="w-100" style="height: 250px; object-fit: cover;">
+                        <div class="position-absolute bottom-0 start-0 w-100 p-4 bg-dark bg-opacity-50 text-white">
+                            <div class="fw-black fs-5">Lenskart Air</div>
+                            <div class="small opacity-75 fw-medium">Lightweight & Flexible</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="position-relative rounded-4 overflow-hidden shadow-sm cursor-pointer border hover-lift">
+                        <img src="https://static5.lenskart.com/media/uploads/desktop-home-b.jpg" alt="Exclusive 2"
+                            class="w-100" style="height: 250px; object-fit: cover;">
+                        <div class="position-absolute bottom-0 start-0 w-100 p-4 bg-dark bg-opacity-50 text-white">
+                            <div class="fw-black fs-5">Vincent Chase</div>
+                            <div class="small opacity-75 fw-medium">Trendy & Stylish</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="position-relative rounded-4 overflow-hidden shadow-sm cursor-pointer border hover-lift">
+                        <img src="https://static5.lenskart.com/media/uploads/Payday-Desktop-home1.1april2026.png"
+                            alt="Exclusive 3" class="w-100" style="height: 250px; object-fit: cover;">
+                        <div class="position-absolute bottom-0 start-0 w-100 p-4 bg-dark bg-opacity-50 text-white">
+                            <div class="fw-black fs-5">John Jacobs</div>
+                            <div class="small opacity-75 fw-medium">Premium & Elegant</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Perfect Shape Horizontal Scroll -->
+    <section class="py-5 bg-white">
+        <div class="container">
+            <h4 class="fw-extrabold mb-4 text-lenskart-dark" style="font-size: 22px;">Get the perfect shape - Eyeglasses
+            </h4>
+            <div class="scroll-wrapper">
+                <div class="scroll-btn left" onclick="scrollContent('shapeScroll', -300)"><i
+                        class="bi bi-chevron-left"></i></div>
+                <div class="scroll-container" id="shapeScroll">
+                    <div class="scroll-item">
+                        <div class="shape-circle">
+                            <img src="https://static5.lenskart.com/media/uploads/Rectangledesktop-18-12.png"
+                                style="width: 80px;">
+                        </div>
+
+                    </div>
+                    <div class="scroll-item">
+                        <div class="shape-circle">
+                            <img src="https://static5.lenskart.com/media/uploads/Cateyedesktop-18-12.png"
+                                style="width: 80px;">
+                        </div>
+
+                    </div>
+                    <div class="scroll-item">
+                        <div class="shape-circle">
+                            <img src="https://static5.lenskart.com/media/uploads/Aviatordesktop-18-12.png"
+                                style="width: 80px;">
+                        </div>
+
+                    </div>
+                    <div class="scroll-item">
+                        <div class="shape-circle">
+                            <img src="https://static5.lenskart.com/media/uploads/Geometricdesktop-18-12.png"
+                                style="width: 80px;">
+                        </div>
+
+                    </div>
+                    <div class="scroll-item">
+                        <div class="shape-circle">
+                            <img src="https://static5.lenskart.com/media/uploads/Rounddesktop-18-12.png"
+                                style="width: 80px;">
+                        </div>
+
+                    </div>
+                    <div class="scroll-item">
+                        <div class="shape-circle">
+                            <img src="https://static5.lenskart.com/media/uploads/Clubmasterdesktop-18-12.png"
+                                style="width: 80px;">
+                        </div>
+
+                    </div>
+                    <div class="scroll-item">
+                        <div class="shape-circle">
+                            <img src="https://static5.lenskart.com/media/uploads/square-desktop-060126.png"
+                                style="width: 80px;">
+                        </div>
+
+                    </div>
+                </div>
+                <div class="scroll-btn right" onclick="scrollContent('shapeScroll', 300)"><i
+                        class="bi bi-chevron-right"></i></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Full Width Banners -->
+    <div class="container-fluid p-0">
+        <a href="" title="home-harmony-desktop-to-do-more">
+            <img src="https://static5.lenskart.com/media/uploads/desktop-flr-banner-1612.png" class="img-fluid w-100"
+                alt="Meller Banner">
+        </a>
+    </div>
+
+
+
+
+    <!-- Trending Collections -->
+    <section class="py-5 bg-white">
+        <div class="container">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h4 class="fw-bold mb-0 text-lenskart-dark" style="font-size: 20px;">Trending Collections</h4>
+                <a href="#" class="text-lenskart-teal fw-bold text-decoration-none small">View All <i
+                        class="bi bi-arrow-right"></i></a>
+            </div>
+            <div class="row g-3">
+                <div class="col-6 col-lg-3">
+                    <div class="product-card">
+                        <div class="position-relative bg-white p-4 text-center border-bottom rounded-top-3">
+                            <div class="wishlist-btn"><i class="fa-regular fa-heart"></i></div>
+                            <span class="badge bg-warning text-dark position-absolute top-0 start-0 m-3"
+                                style="font-size: 10px; font-weight: 800;">BUY 1 GET 1</span>
+                            <img src="https://static5.lenskart.com/media/catalog/product/pro/1/thumbnail/1325x636/9df78eab33525d08d6e5fb8d27136e95//v/i/Transparent-Blue-Full-Rim-Rectangle-Vincent-Chase-Classic-Acetate-VC-E13676-C3-Eyeglasses_vincent-chase-vc-e13676-c3-c3-eyeglasses_G_924107_02_2022.jpg"
+                                class="img-fluid" style="height: 140px; object-fit: contain;">
+                            <div class="quick-view">QUICK VIEW</div>
+                        </div>
+                        <div class="p-3">
+                            <div class="d-flex align-items-center mb-2">
+                                <span class="badge bg-light text-dark border me-2"
+                                    style="font-size: 10px; font-weight: 700;"><i
+                                        class="bi bi-star-fill text-warning"></i> 4.5</span>
+                                <span class="text-muted" style="font-size: 10px; font-weight: 500;">120 Reviews</span>
+                            </div>
+                            <h6 class="fw-extrabold mb-1 text-lenskart-dark" style="font-size: 14px;">Vincent Chase</h6>
+                            <p class="text-muted mb-2" style="font-size: 12px; font-weight: 500;">Black Full Rim
+                                Wayfarer</p>
+                            <div class="d-flex align-items-center gap-2">
+                                <span class="fw-extrabold text-lenskart-dark fs-5">₹1299</span>
+                                <span class="text-muted text-decoration-line-through"
+                                    style="font-size: 12px;">₹2500</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-6 col-lg-3">
+                    <div class="product-card">
+                        <div class="position-relative bg-white p-4 text-center border-bottom rounded-top-3">
+                            <div class="wishlist-btn"><i class="fa-regular fa-heart"></i></div>
+                            <span class="badge bg-warning text-dark position-absolute top-0 start-0 m-3"
+                                style="font-size: 10px; font-weight: 800;">BUY 1 GET 1</span>
+                            <img src="https://static5.lenskart.com/media/catalog/product/pro/1/thumbnail/1325x636/9df78eab33525d08d6e5fb8d27136e95//l/i/lenskart-air-la-e16640-c3-eyeglasses_img_0360_09_01_2024.jpg"
+                                class="img-fluid" style="height: 140px; object-fit: contain;">
+                            <div class="quick-view">QUICK VIEW</div>
+                        </div>
+                        <div class="p-3">
+                            <div class="d-flex align-items-center mb-2">
+                                <span class="badge bg-light text-dark border me-2"
+                                    style="font-size: 10px; font-weight: 700;"><i
+                                        class="bi bi-star-fill text-warning"></i> 4.8</span>
+                                <span class="text-muted" style="font-size: 10px; font-weight: 500;">85 Reviews</span>
+                            </div>
+                            <h6 class="fw-extrabold mb-1 text-lenskart-dark" style="font-size: 14px;">Lenskart Air</h6>
+                            <p class="text-muted mb-2" style="font-size: 12px; font-weight: 500;">Transparent Square</p>
+                            <div class="d-flex align-items-center gap-2">
+                                <span class="fw-extrabold text-lenskart-dark fs-5">₹1500</span>
+                                <span class="text-muted text-decoration-line-through"
+                                    style="font-size: 12px;">₹3000</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-6 col-lg-3">
+                    <div class="product-card">
+                        <div class="position-relative bg-white p-4 text-center border-bottom rounded-top-3">
+                            <div class="wishlist-btn"><i class="fa-regular fa-heart"></i></div>
+                            <span class="badge bg-warning text-dark position-absolute top-0 start-0 m-3"
+                                style="font-size: 10px; font-weight: 800;">BUY 1 GET 1</span>
+                            <img src="https://static5.lenskart.com/media/catalog/product/pro/1/thumbnail/1325x636/9df78eab33525d08d6e5fb8d27136e95//j/i/rose-gold-rimless-cat-eye-john-jacobs-pro-titanium-jj-e13672-c1-eyeglasses_g_0967_2_jun2023.jpg"
+                                class="img-fluid" style="height: 140px; object-fit: contain;">
+                            <div class="quick-view">QUICK VIEW</div>
+                        </div>
+                        <div class="p-3">
+                            <div class="d-flex align-items-center mb-2">
+                                <span class="badge bg-light text-dark border me-2"
+                                    style="font-size: 10px; font-weight: 700;"><i
+                                        class="bi bi-star-fill text-warning"></i> 4.9</span>
+                                <span class="text-muted" style="font-size: 10px; font-weight: 500;">45 Reviews</span>
+                            </div>
+                            <h6 class="fw-extrabold mb-1 text-lenskart-dark" style="font-size: 14px;">John Jacobs</h6>
+                            <p class="text-muted mb-2" style="font-size: 12px; font-weight: 500;">Gold Full Rim Round
+                            </p>
+                            <div class="d-flex align-items-center gap-2">
+                                <span class="fw-extrabold text-lenskart-dark fs-5">₹3500</span>
+                                <span class="text-muted text-decoration-line-through"
+                                    style="font-size: 12px;">₹5000</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-6 col-lg-3">
+                    <div class="product-card">
+                        <div class="position-relative bg-white p-4 text-center border-bottom rounded-top-3">
+                            <div class="wishlist-btn"><i class="fa-regular fa-heart"></i></div>
+                            <span class="badge bg-warning text-dark position-absolute top-0 start-0 m-3"
+                                style="font-size: 10px; font-weight: 800;">BUY 1 GET 1</span>
+                            <img src="https://static5.lenskart.com/media/catalog/product/pro/1/thumbnail/1325x636/9df78eab33525d08d6e5fb8d27136e95//o/i/black-rimless-square-owndays-titanium-od-e50025-c1-eyeglasses__dsc9241_16_09_2024.jpg"
+                                class="img-fluid" style="height: 140px; object-fit: contain;">
+                            <div class="quick-view">QUICK VIEW</div>
+                        </div>
+                        <div class="p-3">
+                            <div class="d-flex align-items-center mb-2">
+                                <span class="badge bg-light text-dark border me-2"
+                                    style="font-size: 10px; font-weight: 700;"><i
+                                        class="bi bi-star-fill text-warning"></i> 4.2</span>
+                                <span class="text-muted" style="font-size: 10px; font-weight: 500;">210 Reviews</span>
+                            </div>
+                            <h6 class="fw-extrabold mb-1 text-lenskart-dark" style="font-size: 14px;">OWNDAYS</h6>
+                            <p class="text-muted mb-2" style="font-size: 12px; font-weight: 500;">Half Rim Rectangle</p>
+                            <div class="d-flex align-items-center gap-2">
+                                <span class="fw-extrabold text-lenskart-dark fs-5">₹999</span>
+                                <span class="text-muted text-decoration-line-through"
+                                    style="font-size: 12px;">₹1999</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Premium Eyewear Section -->
+
+    <section class="py-5 bg-white">
+        <div class="container">
+            <div class="row mb-4">
+                <div class="col">
+                    <h2 class="fw-bold" style="color: #000042;">Premium Eyewear</h2>
+                </div>
+            </div>
+
+            <div class="row g-3">
+                <div class="col-12 col-md-6">
+                    <div class="rounded-4 overflow-hidden shadow-sm h-100">
+                        <a href="#">
+                            <img src="https://static5.lenskart.com/media/uploads/meller-premium-mp-2201.png" class="w-100 h-100"
+                                style="object-fit: cover;" alt="Meller">
+                        </a>
+                    </div>
+                </div>
+
+                <div class="col-12 col-md-6">
+                    <div class="row g-3">
+                        <div class="col-6">
+                            <div class="rounded-4 overflow-hidden shadow-sm">
+                                <img src="https://static5.lenskart.com/media/uploads/john-jacobs-mp-2201.png"
+                                    class="w-100 img-fluid" alt="John Jacobs">
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="rounded-4 overflow-hidden shadow-sm">
+                                <img src="https://static5.lenskart.com/media/uploads/od-mp-2201.png"
+                                    class="w-100 img-fluid" alt="Owndays">
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="rounded-4 overflow-hidden shadow-sm">
+                                <img src="https://static5.lenskart.com/media/uploads/lpl-mp-2201.png"
+                                    class="w-100 img-fluid" alt="Le Petit Lunetier">
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="rounded-4 overflow-hidden shadow-sm">
+                                <img src="https://static5.lenskart.com/media/uploads/Desktop-premium-Fossil-new.27feb.png"
+                                    class="w-100 img-fluid" alt="Fossil">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+   
+        <div class="container">
+            <div class="row mb-4">
+                <div class="col">
+                    <h2 class="fw-bold" style="color: #000042; font-size: 1.5rem;">Premium Eyewear</h2>
+                </div>
+            </div>
+
+            <div class="row g-3 align-items-stretch">
+
+                <div class="col-12 col-md-6">
+                    <div class="h-100 shadow-sm rounded-4 overflow-hidden">
+                        <a href="#" class="d-block h-100">
+                            <img src="https://static5.lenskart.com/media/uploads/meller-premium-mp-2201.png"
+                                class="w-100 h-100" style="object-fit: cover; min-height: 400px;" alt="Meller">
+                        </a>
+                    </div>
+                </div>
+
+                <div class="col-12 col-md-6">
+                    <div class="row g-3 h-100">
+
+                        <div class="col-6">
+                            <div class="h-100 shadow-sm rounded-4 overflow-hidden">
+                                <a href="#" class="d-block h-100">
+                                    <img src="https://static5.lenskart.com/media/uploads/john-jacobs-mp-2201.png"
+                                        class="w-100 h-100" style="object-fit: cover;" alt="John Jacobs">
+                                </a>
+                            </div>
+                        </div>
+
+                        <div class="col-6">
+                            <div class="h-100 shadow-sm rounded-4 overflow-hidden">
+                                <a href="#" class="d-block h-100">
+                                    <img src="https://static5.lenskart.com/media/uploads/od-mp-2201.png"
+                                        class="w-100 h-100" style="object-fit: cover;" alt="Owndays">
+                                </a>
+                            </div>
+                        </div>
+
+                        <div class="col-6">
+                            <div class="h-100 shadow-sm rounded-4 overflow-hidden">
+                                <a href="#" class="d-block h-100">
+                                    <img src="https://static5.lenskart.com/media/uploads/lpl-mp-2201.png"
+                                        class="w-100 h-100" style="object-fit: cover;" alt="Le Petit Lunetier">
+                                </a>
+                            </div>
+                        </div>
+
+                        <div class="col-6">
+                            <div class="h-100 shadow-sm rounded-4 overflow-hidden">
+                                <a href="#" class="d-block h-100">
+                                    <img src="https://static5.lenskart.com/media/uploads/Desktop-premium-Fossil-new.27feb.png"
+                                        class="w-100 h-100" style="object-fit: cover;" alt="Fossil">
+                                </a>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section> -->
+    <!-- Exclusively Section -->
+
+    <section class="py-5 bg-white">
+        <div class="container">
+            <div class="row mb-5">
+                <div class="col">
+                    <h1 class="section-title">Exclusively at Lenskart</h1>
+                </div>
+            </div>
+
+            <div class="row g-3 g-md-4">
+                <div class="col-12 col-md-6 col-lg-4">
+                    <div class="lenskart-card shadow-sm border-0">
+                        <img src="https://static5.lenskart.com/media/uploads/transparent-desktop-060126.png"
+                            class="img-fluid w-100" alt="Vincent Chase">
+                    </div>
+                </div>
+
+                <div class="col-12 col-md-6 col-lg-4">
+                    <div class="lenskart-card shadow-sm border-0">
+                        <img src="https://static5.lenskart.com/media/uploads/Exclusively_at_Lenskart_Desktop.20mar.png"
+                            class="img-fluid w-100" alt="Hustlr">
+                    </div>
+                </div>
+
+                <div class="col-12 col-md-6 col-lg-4">
+                    <div class="lenskart-card shadow-sm border-0">
+                        <img src="https://static5.lenskart.com/media/uploads/exclusive-280226.png" alt="John Jacobs">
+                    </div>
+                </div>
+                <div class="col-12 col-md-6 col-lg-4">
+                    <div class="lenskart-card shadow-sm border-0">
+                        <img src="https://static5.lenskart.com/media/uploads/premium-eyewear-desktop-060126.png"
+                            alt="Aqualens">
+                    </div>
+                </div>
+                <div class="col-12 col-md-6 col-lg-4">
+                    <div class="lenskart-card shadow-sm border-0">
+                        <img src="https://static5.lenskart.com/media/uploads/hustlr-switch-desktop-060126.png"
+                            alt="Lenskart Air">
+                    </div>
+                </div>
+                <div class="col-12 col-md-6 col-lg-4">
+                    <div class="lenskart-card shadow-sm border-0">
+                        <img src="https://static5.lenskart.com/media/uploads/ultra-light-desktop-060126.png"
+                            alt="Lenskart Air">
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Nearby Stores & Services -->
+    <section class="py-5 bg-white">
+        <div class="container">
+            <h4 class="fw-bold mb-4 text-lenskart-dark" style="font-size: 20px;">Nearby Stores & Services</h4>
+            <div class="row g-4">
+                <div class="col-md-3">
+                    <div class="service-card border rounded-3 p-3 text-center h-100">
+                        <div class="d-flex align-items-center justify-content-center gap-2 mb-2 text-danger fw-bold">
+                            <i class="bi bi-geo-alt-fill"></i> Store Locator
+                        </div>
+                        <div class="fw-bold text-lenskart-dark" style="font-size: 14px;">1000+ Stores in India</div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="service-card border rounded-3 p-3 text-center h-100">
+                        <div class="d-flex align-items-center justify-content-center gap-2 mb-2 text-primary fw-bold">
+                            <i class="bi bi-house-door-fill"></i> Home Try On
+                        </div>
+                        <div class="fw-bold text-lenskart-dark" style="font-size: 14px;">Try 5 Frames at Home</div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="service-card border rounded-3 p-3 text-center h-100">
+                        <div class="d-flex align-items-center justify-content-center gap-2 mb-2 text-success fw-bold">
+                            <i class="bi bi-whatsapp"></i> 84478-21891
+                        </div>
+                        <div class="fw-bold text-lenskart-dark" style="font-size: 14px;">Order Now on WhatsApp</div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="service-card border rounded-3 p-3 text-center h-100">
+                        <div
+                            class="d-flex align-items-center justify-content-center gap-2 mb-2 text-lenskart-teal fw-bold">
+                            <i class="bi bi-telephone-fill"></i> 99998-99998
+                        </div>
+                        <div class="fw-bold text-lenskart-dark" style="font-size: 14px;">Connect with your Experts</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <div class="container-fluid p-0">
+        <a href="" title="home-harmony-desktop-to-do-more">
+            <img src="https://static5.lenskart.com/media/uploads/Meller-1920x520desktop_tiny_-18-12.png"
+                class="img-fluid w-100" alt="Meller Banner">
+        </a>
+    </div>
+
+    <!-- Our Brands Section -->
+    <section class="py-5 bg-white">
+        <div class="container">
+            <div class="row mb-5">
+                <div class="col">
+                    <h1 class="section-title">Our Brands</h1>
+                </div>
+            </div>
+
+            <div class="row g-3 g-md-4">
+                <div class="col-12 col-md-6 col-lg-4">
+                    <div class="lenskart-card shadow-sm border-0">
+                        <img src="https://static5.lenskart.com/media/uploads/VC-Other-Brandsdesktop-18-12-AV.png"
+                            class="img-fluid w-100" alt="Vincent Chase">
+                    </div>
+                </div>
+
+                <div class="col-12 col-md-6 col-lg-4">
+                    <div class="lenskart-card shadow-sm border-0">
+                        <img src="https://static5.lenskart.com/media/uploads/Hustlr-Other-Brandsdesktop-18-12.png"
+                            class="img-fluid w-100" alt="Hustlr">
+                    </div>
+                </div>
+
+                <div class="col-12 col-md-6 col-lg-4">
+                    <div class="lenskart-card shadow-sm border-0">
+                        <img src="https://static5.lenskart.com/media/uploads/jj-IN-desktop-060126.png"
+                            alt="John Jacobs">
+                    </div>
+                </div>
+                <div class="col-12 col-md-6 col-lg-4">
+                    <div class="lenskart-card shadow-sm border-0">
+                        <img src="https://static5.lenskart.com/media/uploads/Aqualens-Other-Brandsdesktop-18-12-AV.png"
+                            alt="Aqualens">
+                    </div>
+                </div>
+                <div class="col-12 col-md-6 col-lg-4">
+                    <div class="lenskart-card shadow-sm border-0">
+                        <img src="https://static5.lenskart.com/media/uploads/lk-air-IN-desktop-060126.png"
+                            alt="Lenskart Air">
+                    </div>
+                </div>
+                <div class="col-12 col-md-6 col-lg-4">
+                    <div class="lenskart-card shadow-sm border-0">
+                        <img src="https://static5.lenskart.com/media/uploads/Hooper-Other-Brandsdesktop-18-12-AV.png"
+                            alt="Lenskart Air">
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+    <!-- Lenskart Store Locator -->
+    <section class="py-5 bg-white">
+        <div class="container">
+            <div class="row align-items-center g-5">
+                <div class="col-lg-6">
+                    <h2 class="fw-black mb-4">Find a Lenskart Store near you</h2>
+                    <p class="text-muted mb-4">With 1000+ stores across India, we are always close to you. Visit us for
+                        a free eye test and experience our wide range of eyewear.</p>
+                    <div class="input-group mb-4 shadow-sm" style="max-width: 400px;">
+                        <input type="text" class="form-control border-end-0" placeholder="Enter Pincode or City">
+                        <button class="btn btn-lenskart-teal text-white px-4" type="button">Find Store</button>
+                    </div>
+                    <div class="d-flex gap-4">
+                        <div>
+                            <h4 class="fw-bold text-lenskart-teal mb-0">1000+</h4>
+                            <p class="small text-muted">Stores</p>
+                        </div>
+                        <div>
+                            <h4 class="fw-bold text-lenskart-teal mb-0">50+</h4>
+                            <p class="small text-muted">Cities</p>
+                        </div>
+                        <div>
+                            <h4 class="fw-bold text-lenskart-teal mb-0">10M+</h4>
+                            <p class="small text-muted">Happy Customers</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="rounded-4 overflow-hidden shadow-lg position-relative" style="height: 350px;">
+                        <img src="https://picsum.photos/seed/map/800/600" class="w-100 h-100 object-fit-cover">
+                        <div class="position-absolute top-50 start-50 translate-middle">
+                            <div class="bg-lenskart-teal text-white p-3 rounded-circle shadow-lg pulse-animation">
+                                <i class="bi bi-geo-alt-fill fs-2"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Refer & Earn -->
+    <section class="py-5">
+        <div class="container">
+            <div class="bg-lenskart-dark rounded-4 p-5 text-white position-relative overflow-hidden">
+                <div class="row align-items-center">
+                    <div class="col-lg-8 position-relative z-1">
+                        <h2 class="fw-black mb-3">Refer a friend & get ₹500</h2>
+                        <p class="opacity-75 mb-4">Share the joy of clear vision. Your friend gets ₹500 off on their
+                            first purchase, and you get ₹500 in your Lenskart wallet!</p>
+                        <button class="btn btn-light fw-bold px-5 py-3 rounded-pill">Refer Now</button>
+                    </div>
+                    <div class="col-lg-4 d-none d-lg-block">
+                        <i class="bi bi-gift-fill text-lenskart-teal" style="font-size: 180px; opacity: 0.2;"></i>
+                    </div>
+                </div>
+                <!-- Decorative circles -->
+                <div class="position-absolute top-0 end-0 bg-lenskart-teal opacity-25 rounded-circle"
+                    style="width: 200px; height: 200px; margin-top: -100px; margin-right: -100px;"></div>
+                <div class="position-absolute bottom-0 start-0 bg-lenskart-teal opacity-25 rounded-circle"
+                    style="width: 150px; height: 150px; margin-bottom: -75px; margin-left: -75px;"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="py-5">
+        <div class="container">
+            <h4 class="fw-bold mb-4 text-center">What Our Customers Say</h4>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="bg-white p-4 rounded-4 shadow-sm border border-light h-100">
+                        <div class="d-flex align-items-center mb-3">
+                            <img src="https://picsum.photos/seed/user1/100/100" class="rounded-circle me-3"
+                                style="width: 50px; height: 50px;">
+                            <div>
+                                <h6 class="fw-bold mb-0">Rahul Sharma</h6>
+                                <div class="text-warning small"><i class="bi bi-star-fill"></i><i
+                                        class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i
+                                        class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></div>
+                            </div>
+                        </div>
+                        <p class="small text-muted mb-0">"The home eye test was so convenient. The technician was
+                            professional and the glasses arrived in just 3 days!"</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="bg-white p-4 rounded-4 shadow-sm border border-light h-100">
+                        <div class="d-flex align-items-center mb-3">
+                            <img src="https://picsum.photos/seed/user2/100/100" class="rounded-circle me-3"
+                                style="width: 50px; height: 50px;">
+                            <div>
+                                <h6 class="fw-bold mb-0">Priya Patel</h6>
+                                <div class="text-warning small"><i class="bi bi-star-fill"></i><i
+                                        class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i
+                                        class="bi bi-star-fill"></i><i class="bi bi-star-half"></i></div>
+                            </div>
+                        </div>
+                        <p class="small text-muted mb-0">"Love the 3D try-on feature. It really helped me pick the right
+                            frame for my face shape. Great quality!"</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="bg-white p-4 rounded-4 shadow-sm border border-light h-100">
+                        <div class="d-flex align-items-center mb-3">
+                            <img src="https://picsum.photos/seed/user3/100/100" class="rounded-circle me-3"
+                                style="width: 50px; height: 50px;">
+                            <div>
+                                <h6 class="fw-bold mb-0">Ankit Verma</h6>
+                                <div class="text-warning small"><i class="bi bi-star-fill"></i><i
+                                        class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i
+                                        class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></div>
+                            </div>
+                        </div>
+                        <p class="small text-muted mb-0">"Best eyewear shopping experience. The Buy 1 Get 1 offer is
+                            unbeatable. Highly recommended!"</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- App Download Section -->
+    <section class="py-5">
+        <div class="container">
+            <div class="bg-lenskart-teal text-white p-5 rounded-4 shadow-lg">
+                <div class="row align-items-center">
+                    <div class="col-lg-7">
+                        <h2 class="fw-black mb-3">Get the Lenskart App</h2>
+                        <p class="lead mb-4 opacity-75">Experience the world of eyewear on your fingertips. Try on
+                            10,000+ frames in 3D, book home eye tests, and get exclusive app-only offers.</p>
+                        <div class="d-flex gap-3 flex-wrap">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/7/78/Google_Play_Store_badge_EN.svg"
+                                height="50" class="cursor-pointer">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/3/3c/Download_on_the_App_Store_Badge.svg"
+                                height="50" class="cursor-pointer">
+                        </div>
+                    </div>
+                    <div class="col-lg-5 text-center">
+                        <img src="https://picsum.photos/seed/phone/400/800"
+                            class="img-fluid rounded-4 shadow-lg d-none d-lg-block mx-auto" style="max-height: 400px;"
+                            alt="App Mockup">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <!-- <footer class="bg-lenskart-dark text-white pt-5 pb-4"> -->
+    <div>
+        <a href="" title="home-harmony-desktop-to-do-more"><img
+                src="https://static5.lenskart.com/media/uploads/do-more-be-more-070126.png" class="img-fluid"
+                alt="..."></a>
+    </div>
+
+    <footer class="text-white pt-3 pb-4" style="background-color:#0d1b2a;">
+        <div class="container-fluid px-5">
+
+            <!-- Top Content -->
+            <h4 class="fw-bold">Buy Eyewear from Lenskart</h4>
+            <p class="small">
+                LENSKART SOLUTIONS LIMITED (Earlier known as Lenskart Solutions Private Limited) is a technology-driven
+                eyewear company, with a belief that clear vision is fundamental to personal development and well-being.
+                Our aim is to build tech-enabled supply and distribution solutions that improve access to affordable and
+                quality Eyewear for All.
+            </p>
+            <p class="small">
+                We sell a wide range of eyewear products including prescription eyeglasses, sunglasses, and other
+                products such as contact lenses and eyewear accessories. Our brands are designed to be aspirational and
+                appeal to a wide range of customer segments.
+            </p>
+
+            <!-- Columns -->
+            <div class="row mt-2">
+
+                <div class="col-md-2">
+                    <h6 class="fw-bold">Services</h6>
+                    <ul class="list-unstyled small">
+                        <li>Store Locator</li>
+                        <li>Buying Guide</li>
+                        <li>Frame Size</li>
+                    </ul>
+                </div>
+
+                <div class="col-md-2">
+                    <h6 class="fw-bold">About Us</h6>
+                    <ul class="list-unstyled small">
+                        <li>We Are Hiring</li>
+                        <li>Refer And Earn</li>
+                        <li>Lenskart Coupons</li>
+                    </ul>
+                </div>
+
+                <div class="col-md-2">
+                    <h6 class="fw-bold">Help</h6>
+                    <ul class="list-unstyled small">
+                        <li>FAQ's</li>
+                        <li>Grievance Redressal</li>
+                        <li>Cardemi</li>
+                    </ul>
+                </div>
+
+                <!-- App Section -->
+                <!-- <div class="row mt-2"> -->
+                <div class="col-md-4 text-center">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/7/78/Google_Play_Store_badge_EN.svg"
+                        width="120">
+
+                    <img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg"
+                        width="120">
+                    <p class="small mt-2">
+                        Download App to buy Eyeglasses, Sunglasses and Contact Lenses
+                    </p>
+                </div>
+
+                <!-- </div> -->
+            </div>
+
+            <hr class="border-light mt-4">
+
+            <!-- Bottom -->
+            <div class="d-flex justify-content-between flex-wrap small">
+                <div>
+                    <span class="me-3">T & C</span>
+                    <span class="me-3">Privacy</span>
+                    <span class="me-3">Disclaimer</span>
+                    <span>Cookies Settings</span>
+                </div>
+
+                <div>
+                    <span class="me-2"><i class="fa-brands fa-square-facebook"></i></span>
+                    <span class="me-2"><i class="fa-brands fa-instagram"></i></span>
+                    <span class="me-2"><i class="fa-brands fa-twitter"></i></span>
+                </div>
+            </div>
+
+        </div>
+    </footer>
+    <!-- </footer> -->
+
+    <style>
+        .footer-links a {
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: white !important;
+            padding-left: 5px;
+        }
+
+        .hover-white:hover {
+            color: white !important;
+        }
+    </style>
+
+    <!-- Back to Top Button -->
+    <button id="backToTop"
+        class="btn btn-lenskart-teal text-white rounded-circle shadow position-fixed bottom-0 end-0 m-4 p-0 d-flex align-items-center justify-content-center"
+        style="display: none; z-index: 1000; width: 45px; height: 45px; transition: var(--transition);"
+        onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
+        <i class="bi bi-arrow-up fs-4"></i>
+    </button>
+
+    <!-- Mobile Sidebar Menu -->
+    <div id="mobileSidebar"
+        style="position: fixed; top: 0; left: -100%; width: 85%; height: 100%; background: white; z-index: 2000; transition: 0.3s; box-shadow: 5px 0 15px rgba(0,0,0,0.1); overflow-y: auto;">
+        <div class="p-4 border-bottom bg-lenskart-dark text-white">
+            <div class="d-flex justify-content-between align-items-center">
+                <h5 class="m-0 fw-bold">Hi, Welcome!</h5>
+                <button class="btn-close btn-close-white" onclick="toggleMobileMenu()"></button>
+            </div>
+        </div>
+        <div class="p-0">
+            <div class="p-3 bg-light border-bottom">
+                <div class="d-flex gap-3 align-items-center">
+                    <div class="bg-white rounded-circle p-2 shadow-sm d-flex align-items-center justify-content-center"
+                        style="width: 45px; height: 45px;"><i class="bi bi-person fs-4"></i></div>
+                    <div>
+                        <div class="fw-bold">Login / Signup</div>
+                        <div class="small text-muted">To track orders, etc.</div>
+                    </div>
+                </div>
+            </div>
+            <div class="p-3">
+                <div class="fw-bold text-muted small mb-3 text-uppercase">Shop By Category</div>
+                <ul class="list-unstyled">
+                    <li class="py-3 border-bottom d-flex justify-content-between align-items-center">
+                        <div class="d-flex align-items-center gap-3">
+                            <i class="bi bi-eyeglasses text-lenskart-teal fs-5"></i>
+                            <a href="#" class="text-decoration-none text-dark fw-bold">Eyeglasses</a>
+                        </div>
+                        <i class="bi bi-chevron-right text-muted"></i>
+                    </li>
+                    <li class="py-3 border-bottom d-flex justify-content-between align-items-center">
+                        <div class="d-flex align-items-center gap-3">
+                            <i class="bi bi-sun text-warning fs-5"></i>
+                            <a href="#" class="text-decoration-none text-dark fw-bold">Sunglasses</a>
+                        </div>
+                        <i class="bi bi-chevron-right text-muted"></i>
+                    </li>
+                    <li class="py-3 border-bottom d-flex justify-content-between align-items-center">
+                        <div class="d-flex align-items-center gap-3">
+                            <i class="bi bi-eye text-primary fs-5"></i>
+                            <a href="#" class="text-decoration-none text-dark fw-bold">Contact Lenses</a>
+                        </div>
+                        <i class="bi bi-chevron-right text-muted"></i>
+                    </li>
+                    <li class="py-3 border-bottom d-flex justify-content-between align-items-center">
+                        <div class="d-flex align-items-center gap-3">
+                            <i class="bi bi-laptop text-info fs-5"></i>
+                            <a href="#" class="text-decoration-none text-dark fw-bold">Screen Glasses</a>
+                        </div>
+                        <i class="bi bi-chevron-right text-muted"></i>
+                    </li>
+                </ul>
+
+                <div class="fw-bold text-muted small mt-4 mb-3 text-uppercase">Our Services</div>
+                <ul class="list-unstyled">
+                    <li class="py-3 border-bottom d-flex justify-content-between align-items-center">
+                        <div class="d-flex align-items-center gap-3">
+                            <i class="bi bi-house-door fs-5"></i>
+                            <a href="#" class="text-decoration-none text-dark fw-bold">Home Trial</a>
+                        </div>
+                        <i class="bi bi-chevron-right text-muted"></i>
+                    </li>
+                    <li class="py-3 border-bottom d-flex justify-content-between align-items-center">
+                        <div class="d-flex align-items-center gap-3">
+                            <i class="bi bi-geo-alt fs-5"></i>
+                            <a href="#" class="text-decoration-none text-dark fw-bold">Store Locator</a>
+                        </div>
+                        <i class="bi bi-chevron-right text-muted"></i>
+                    </li>
+                </ul>
+            </div>
+            <div class="mt-4 p-4 bg-light rounded-4 mx-3 mb-4">
+                <h6 class="fw-bold mb-2">Refer & Earn</h6>
+                <p class="small text-muted mb-3">Invite your friends and get ₹500 Lenskart Cash.</p>
+                <button class="btn btn-lenskart-teal text-white w-100 rounded-pill fw-bold">Invite Now</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Back to Top Button Visibility
+        window.onscroll = function () {
+            const btn = document.getElementById('backToTop');
+            if (document.body.scrollTop > 500 || document.documentElement.scrollTop > 500) {
+                btn.style.display = 'flex';
+            } else {
+                btn.style.display = 'none';
+            }
+        };
+
+        // Mobile Search Toggle
+        function toggleMobileSearch() {
+            const search = document.getElementById('mobileSearch');
+            const overlay = document.getElementById('searchOverlay');
+            search.classList.toggle('active');
+            overlay.classList.toggle('active');
+
+            if (search.classList.contains('active')) {
+                search.querySelector('input').focus();
+                document.body.style.overflow = 'hidden';
+            } else {
+                document.body.style.overflow = '';
+            }
+        }
+
+        // Mobile Menu Toggle
+        function toggleMobileMenu() {
+            const sidebar = document.getElementById('mobileSidebar');
+            if (sidebar.style.left === '0px') {
+                sidebar.style.left = '-100%';
+            } else {
+                sidebar.style.left = '0px';
+            }
+        }
+
+        // Horizontal Scroll Function
+        function scrollContent(id, amount) {
+            const container = document.getElementById(id);
+            container.scrollBy({ left: amount, behavior: 'smooth' });
+        }
+
+        // Back to Top Visibility
+        window.onscroll = function () {
+            const btn = document.getElementById("backToTop");
+            if (btn) {
+                if (document.body.scrollTop > 300 || document.documentElement.scrollTop > 300) {
+                    btn.style.display = "flex";
+                } else {
+                    btn.style.display = "none";
+                }
+            }
+        };
+
+        // Automatic Video Scroll
+        const videoScroll = document.getElementById('trendingScroll');
+        let isPaused = false;
+        let scrollStep = 1;
+
+        if (videoScroll) {
+            videoScroll.addEventListener('mouseenter', () => isPaused = true);
+            videoScroll.addEventListener('mouseleave', () => isPaused = false);
+
+            function autoScroll() {
+                if (!isPaused) {
+                    videoScroll.scrollLeft += scrollStep;
+                    if (videoScroll.scrollLeft >= (videoScroll.scrollWidth - videoScroll.clientWidth)) {
+                        videoScroll.scrollLeft = 0;
+                    }
+                }
+            }
+            setInterval(autoScroll, 30);
+        }
+    </script>
+</body>
+
+</html>
